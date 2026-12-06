@@ -6,7 +6,7 @@ Small Windows and macOS launchers that open the installed Claude Desktop applica
 
 The scripts are in [`claude-ikinci-hesap/`](claude-ikinci-hesap/).
 
-- **Windows:** run `windows-claude-hesap2.bat`, which invokes the adjacent PowerShell script.
+- **Windows:** run `windows-claude-hesap2.bat`, which invokes the adjacent PowerShell script. If Claude is installed in a custom location, set `CLAUDE_HESAP2_EXE` before running the batch file, or run the PowerShell script with `-ClaudePath "C:\full path\Claude.exe"`. An invalid override stops instead of opening a different installation.
 - **macOS:** make `mac-claude-hesap2.command` executable, then open it.
 - Sign in to the second account in the new window. The normal application shortcut continues to use the original profile.
 
