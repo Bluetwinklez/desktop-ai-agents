@@ -1,23 +1,32 @@
 # Claude second-account launcher
 
-Small Windows and macOS launchers that open the installed Claude Desktop application with a separate user-data directory. This repository does not contain a multi-agent framework or a cloned application.
+Open a second Claude Desktop window, signed in to another account, next to your usual one. The launchers start the Claude Desktop app you already have with a separate data folder, so the two accounts' sessions and settings stay apart.
 
-## Usage
+Nothing is cloned or installed: each launcher is a short script you can read before running.
+
+## Use it
 
 The scripts are in [`claude-ikinci-hesap/`](claude-ikinci-hesap/).
 
-- **Windows:** run `windows-claude-hesap2.bat`, which invokes the adjacent PowerShell script.
-- **macOS:** make `mac-claude-hesap2.command` executable, then open it.
-- Sign in to the second account in the new window. The normal application shortcut continues to use the original profile.
+| Platform | Run | Notes |
+| :--- | :--- | :--- |
+| Windows | `windows-claude-hesap2.bat` | Calls the PowerShell script next to it. Finds the regular installer and the Microsoft Store (MSIX) version. |
+| macOS | `mac-claude-hesap2.command` | Run `chmod +x mac-claude-hesap2.command` once, then double-click it. |
 
-The default separate folder is `~/claude-hesap2`; `CLAUDE_HESAP2_DIR` can override the supported launcher setting. Read the platform script before running it. Never point the alternate launcher at your existing profile directory.
+On first start, sign in with your second account in the new window. Your normal Claude shortcut keeps using your first account.
 
-## Limits and related project
+## Settings
 
-Application updates, MSIX behavior and single-instance locks can prevent a second window. Separate data folders are not a security sandbox and do not isolate the OS account or registry.
+- **Data folder:** `~/claude-hesap2` by default. Set `CLAUDE_HESAP2_DIR` to use another folder.
+- Never point it at the folder your main profile uses.
+- **Claude Code in a terminal** can do the same with its own setting: `CLAUDE_CONFIG_DIR=~/.claude-hesap2 claude`.
 
-[Ikiz](https://github.com/Bluetwinklez/ikiz) is the broader Windows instance-management project. Use this repository for the simple launcher; use Ikiz when you need instance cards and lifecycle management.
+## If the second window does not open
 
-The default branch is `claude/ikinci-hesap-launcher`. The [original Turkish instructions](claude-ikinci-hesap/README.md) remain available. No real account sign-in was performed during the repository audit.
+Claude Desktop updates, MSIX packaging or its single-instance lock can stop a second window from opening. A separate data folder is not a security sandbox: both windows run under the same Windows or macOS user.
 
-[Security policy](SECURITY.md) · [Repository security audit](SECURITY_AUDIT.md)
+## More
+
+- [Turkish instructions](claude-ikinci-hesap/README.md)
+- [Security policy](SECURITY.md) · [Security audit](SECURITY_AUDIT.md)
+- [MIT license](LICENSE)
